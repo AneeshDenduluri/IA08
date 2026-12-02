@@ -100,15 +100,11 @@ fun DoodleScreen() {
                             "Doodle",
                             fontWeight = FontWeight.Bold
                         )
-                        Text(
-                            "Your little digital sketchbook",
-                            fontSize = 12.sp
-                        )
                     }
                 },
                 actions = {
 
-                    // Bonus: Undo
+                    // Undo
                     IconButton(
                         onClick = {
                             if (strokes.isNotEmpty()) {
@@ -123,7 +119,7 @@ fun DoodleScreen() {
                         )
                     }
 
-                    // Required: Clear canvas
+                    // Clear canvas
                     IconButton(
                         onClick = {
                             strokes.clear()
@@ -149,7 +145,7 @@ fun DoodleScreen() {
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
 
-            // Brush controls
+            // Brush
             ToolPanel(
                 brushSize = brushSize,
                 onBrushSizeChange = {
@@ -166,7 +162,7 @@ fun DoodleScreen() {
                 }
             )
 
-            // Drawing surface
+            // Canvas
             Box(
                 modifier = Modifier
                     .weight(1f)
@@ -229,7 +225,6 @@ fun DoodleScreen() {
                             )
                         }
 
-                        // Handle single taps
                         .pointerInput(
                             selectedColor,
                             brushSizePx,
@@ -256,7 +251,6 @@ fun DoodleScreen() {
                         }
                 ) {
 
-                    // Redraw all recorded strokes
                     strokes.forEach { stroke ->
 
                         if (stroke.points.size == 1) {
@@ -296,7 +290,7 @@ fun DoodleScreen() {
                     }
                 }
 
-                // Empty canvas hint
+                // Empty Canvas
                 if (strokes.isEmpty()) {
                     Text(
                         text = "Start drawing here",
@@ -306,12 +300,6 @@ fun DoodleScreen() {
                     )
                 }
             }
-
-            Text(
-                text = "${strokes.size} strokes  •  Draw with your finger or mouse",
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.labelMedium
-            )
         }
     }
 }
@@ -340,7 +328,7 @@ fun ToolPanel(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
 
-            // Brush size
+            // Brush Size
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -363,7 +351,6 @@ fun ToolPanel(
                 valueRange = 2f..36f
             )
 
-            // Color selection and eraser
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -397,7 +384,7 @@ fun ToolPanel(
                 )
             }
 
-            // Color palette
+            // Colors
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
